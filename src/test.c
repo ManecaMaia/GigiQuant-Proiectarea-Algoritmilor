@@ -59,7 +59,29 @@ int main(int argc,const char *argv[])
         inserare(radacina,symbol[i],pret_stocks[i],contor_zile);
 
     }
-   
+     for(int i =0;i<contor_stocks;i++){
+        int drum[1000];
+        
+        
+       
+        if(cale(radacina,symbol[i],drum,0)){
+            TreeNode * nod_oglindit = oglindire(radacina,drum,contor_zile -1,0);
+            if(nod_oglindit != NULL && nod_oglindit->stocks !=0){
+                StockList *actiune_curenta = nod_oglindit->stocks;
+                while(actiune_curenta){
+                    
+                     int j=0;
+                        while(j<contor_stocks && strcmp(symbol[j],actiune_curenta->symbol) != 0)
+                        j++;
+                        if(j<contor_stocks && i<j)
+                        fprintf(fo, "%s-%s\n",symbol[i],actiune_curenta->symbol);
+                        actiune_curenta=actiune_curenta->next;
+                    }
+                    
+                }
+            }
+
+        }
 
   fclose(fo);
     return 0;
